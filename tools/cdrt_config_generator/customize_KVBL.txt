@@ -1,0 +1,56 @@
+####### config wan1
+testvar wanInterface 					 eth3
+testvar wanMode 						 PPPoE
+testvar pppoeUser 						 kvblacs
+testvar pppoePassword 					 kvblacs
+testvar wanVlanId 						 77
+####### Configure the pppoeAcName in case customer request the BRAS lock function
+testvar pppoeAcName 					 KVBL-BNG123456
+####### use the below 8 variables if the customer is using DNS Lock function. If not, comment all wanDns related variables
+testvar wanDnsServer                     103.199.160.80
+testvar wanBackupDnsServer               103.160.195.230
+testvar wanBackupDnsServer2              103.140.17.242
+testvar wanBackupDnsServer3              103.153.93.230
+testvar ipv6WanDnsServer                 2001:df7:4d80:31::13:8754
+testvar ipv6WanBackupDnsServer           2001:df7:4d80:32::13:8754
+testvar ipv6WanBackupDnsServer2          2001:df7:4d80:33::13:8754
+testvar ipv6WanBackupDnsServer3          2001:df7:4d80:34::13:8754
+####### The below IP and dnsHostname is used for acs domain resolution
+testvar dnsHostname3 					 acs.keralavisionisp.com
+testvar dnsIp3 							 10.10.10.1
+testvar supportsDnsProxy                 no
+testvar supportsDnsCaching               no
+testvar lanInterface					 eth1
+testvar dhcpClientLeaseTime              600
+testvar ipv6WanMode                      PPPoE
+testvar ipv6PPPoEAddressMode             autoconf
+testvar acsPort                          7547
+testvar acsDomain                        acs.keralavisionisp.com
+testvar acsDefaultUser                   kvblacs
+testvar acsDefaultPassword               kvblacs
+testvar acsCpeDefaultUser                admin	
+testvar acsCpeDefaultPassword            admin
+testvar tr69DeviceOui                    304F75
+testvar tr69DeviceSn                     DSNW297A6E30
+testvar lanDnsServer                     192.168.220.1
+testvar lanStaticDns                     yes
+testvar dhcpClientStart                  192.168.220.33
+testvar dhcpClientEnd                    192.168.220.254
+testvar dhcpClientReservedIp1            192.168.220.201
+testvar dhcpClientReservedIp2            192.168.220.202
+testvar dhcpClientReservedIp3            192.168.220.203
+testvar dhcpClientReservedIp4            192.168.220.204
+testvar dhcpClientReservedIp5            192.168.220.205
+testvar staticRouteLanNextHop1           192.168.220.220
+testvar virtualTcpServiceHost1           192.168.220.101
+testvar virtualTcpServiceHost2           192.168.220.102
+testvar virtualTcpServiceHost3           192.168.220.103
+testvar virtualUdpServiceHost1           192.168.220.111
+testvar virtualUdpServiceHost2           192.168.220.112
+testvar lanDmzHost                       192.168.220.254
+testvar supportsIPv6                     yes
+testvar inboundH323Host                  192.168.220.222
+testvar ipv6LanMode                      autoconf
+######## config wan2 (in case of using multiple WAN). Comment the below testvars if not use multiple WAN
+# testvar wanInterface 					 eth3
+# testvar wanMode 						 DHCP

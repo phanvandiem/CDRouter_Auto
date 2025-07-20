@@ -1,0 +1,14 @@
+device:
+  model: H660WM-C
+  customer: CHT
+  cdrt_devicename: CHT_H660WM-C
+  device_type: gpon_onu
+  mgmt_interface:
+    api: OneWeb # or ZNIDWeb
+    credentials:
+      username: cht
+      password: CHT_TEMPLATE # could be fixed value or SERIAL_NUMBER or CHT_TEMPLATE
+  capabilities:
+    - ethernet
+    - wifi
+    - voipx

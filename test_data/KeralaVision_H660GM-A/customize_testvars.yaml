@@ -1,0 +1,107 @@
+main:
+  - name: wanInterface
+    value: eth3
+  - name: wanMode
+    value: PPPoE
+  - name: pppoeUser
+    value: kvblacs
+  - name: pppoePassword
+    value: kvblacs
+  - name: wanVlanId
+    value: 77
+  - name: pppoeAcName
+    value: KVBL-BNG123456
+  - name: wanDnsServer
+    value: 103.199.160.80
+  - name: wanBackupDnsServer
+    value: 103.160.195.230
+  - name: wanBackupDnsServer2
+    value: 103.140.17.242
+  - name: wanBackupDnsServer3
+    value: 103.153.93.230
+  - name: ipv6WanDnsServer
+    value: 2001:df7:4d80:31::13:8754
+  - name: ipv6WanBackupDnsServer
+    value: 2001:df7:4d80:32::13:8754
+  - name: ipv6WanBackupDnsServer2
+    value: 2001:df7:4d80:33::13:8754
+  - name: ipv6WanBackupDnsServer3
+    value: 2001:df7:4d80:34::13:8754
+  - name: dnsHostname3
+    value: acs.keralavisionisp.com
+  - name: dnsIp3
+    value: 10.10.10.1
+  - name: supportsDnsProxy
+    value: no
+  - name: supportsDnsCaching
+    value: no
+  - name: lanInterface
+    value: eth1
+  - name: dhcpClientLeaseTime
+    value: 600
+  - name: ipv6WanMode
+    value: PPPoE
+  - name: ipv6PPPoEAddressMode
+    value: autoconf
+  - name: acsPort
+    value: 7547
+  - name: acsDomain
+    value: acs.keralavisionisp.com
+  - name: acsDefaultUser
+    value: kvblacs
+  - name: acsDefaultPassword
+    value: kvblacs
+  - name: acsCpeDefaultUser
+    value: admin
+  - name: acsCpeDefaultPassword
+    value: admin
+  - name: tr69DeviceOui
+    value: 304F75
+  - name: tr69DeviceSn
+    value: DSNW297A6E30
+  - name: lanDnsServer
+    value: 192.168.220.1
+  - name: lanStaticDns
+    value: yes
+  - name: dhcpClientStart
+    value: 192.168.220.33
+  - name: dhcpClientEnd
+    value: 192.168.220.254
+  - name: dhcpClientReservedIp1
+    value: 192.168.220.201
+  - name: dhcpClientReservedIp2
+    value: 192.168.220.202
+  - name: dhcpClientReservedIp3
+    value: 192.168.220.203
+  - name: dhcpClientReservedIp4
+    value: 192.168.220.204
+  - name: dhcpClientReservedIp5
+    value: 192.168.220.205
+  - name: staticRouteLanNextHop1
+    value: 192.168.220.220
+  - name: virtualTcpServiceHost1
+    value: 192.168.220.101
+  - name: virtualTcpServiceHost2
+    value: 192.168.220.102
+  - name: virtualTcpServiceHost3
+    value: 192.168.220.103
+  - name: virtualUdpServiceHost1
+    value: 192.168.220.111
+  - name: virtualUdpServiceHost2
+    value: 192.168.220.112
+  - name: lanDmzHost
+    value: 192.168.220.254
+  - name: lanDmzUdpPortExceptions
+    value: 69,161,162
+  - name: lanDmzTcpPortExceptions
+    value: 21,25,79
+  - name: lanDmzIpProtoExceptions
+    value: 2,47
+  - name: lanDmzSupportsIcmp
+    value: no
+  - name: supportsIPv6
+    value: yes
+  - name: inboundH323Host
+    value: 192.168.220.222
+  - name: ipv6LanMode
+    value: DHCP

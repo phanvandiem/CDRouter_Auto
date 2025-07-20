@@ -1,0 +1,14 @@
+device:
+  model: H660GM-A
+  customer: KeralaVision
+  cdrt_devicename: KeralaVision_H660GM-A
+  device_type: gpon_onu
+  mgmt_interface:
+    api: OneWeb # or ZNIDWeb
+    credentials:
+      username: root
+      password: Root@Kvblcpe
+  capabilities:
+    - ethernet
+    - wifi
+    - voipx

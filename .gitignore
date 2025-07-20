@@ -1,0 +1,120 @@
+# -------------------------------------------
+# Python
+# -------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+firmware/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+env/
+venv/
+ENV/
+.venv/
+.ENV/
+env.bak/
+venv.bak/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+test-output/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Pytype
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# -------------------------------------------
+# OS
+# -------------------------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------------------------
+# Logs
+# -------------------------------------------
+*.log
+
+# -------------------------------------------
+# Environment / Secrets
+# -------------------------------------------
+.env
+.env.*
+*.env
+*.secret
+*.key
+*.pem
+
+# -------------------------------------------
+# IDEs / Editors
+# -------------------------------------------
+# VSCode
+.vscode/
+
+# JetBrains
+.idea/
+*.iml
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# -------------------------------------------
+# Others
+# -------------------------------------------
+*.sqlite3
+*.db
+*.pkl
+*.bak
+*.swp
+*~
+*.doc
+*.docx
+*.csv
+*.xlsx
