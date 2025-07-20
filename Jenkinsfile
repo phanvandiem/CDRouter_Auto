@@ -12,7 +12,7 @@ pipeline {
     }
 
     environment {
-        REPO_URL = 'https://bitbucket.dasanns.com/scm/ats/cdrouter-jenkins.git'
+        REPO_URL = 'https://bitbucket.dasanns.com/scm/ats/cdrouter-automation.git'
         CREDENTIALS_ID = 'bitbucket' // replace with your credentials ID
         VENV_PATH = '/home/jenkins/.venv' // adjust to your venv location
         ENV_FILE_SOURCE = '/home/jenkins/.env' // adjust to your .env location
