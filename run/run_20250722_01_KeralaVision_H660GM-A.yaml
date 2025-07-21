@@ -1,0 +1,45 @@
+# Run file naming convention: run_YYYYMMDD_INDEX_{customer}_{model}.yaml
+device_info:
+  customer: KeralaVision
+  model: H660GM-A
+
+auto_upgrade_fw: false
+firmware_info:
+  fwversion_validation: false
+  version: 2.12-0083
+  location: http://artifact.dasanns.com/tftpboot/H660X/ER-BR/EN752x_2025/KeralaVision_MP/2.12-0083.07/
+  filename: G_ONU_N_Dewberry_2.12-0083.07.encrypted.signed.x
+  md5checksum: 360ac95b36659d1ce39049371700dae7
+
+# By default, the full test list is used.
+# If you want to run a specific set of tests, you can specify the run_type.
+# The run_type can be basic, full, or custom (by functionalities: pppoe, dhcp, firewall, etc. or a combination of them).
+# If you want to run a custom set of tests, you can specify the test_list in custom.yaml and run_type as full.
+# Or you can add your own custom run_type and put it under the package that you want to run.
+# For example:
+# test_list: !include ../test_data/KeralaVision_H660GM-A/test_list_custom_tqa_1.yaml
+# run_type:
+#   - full
+# OR
+# test_list: !include ../test_data/KeralaVision_H660GM-A/test_list_full.yaml
+# run_type:
+#   - custom
+
+test_list: !include ../test_data/KeralaVision_H660GM-A/test_list_full.yaml
+
+run_options:
+  topomgmt: manual # Topology management mode (manual or automatic)
+  retry_count: 2 # Number of times to retry running the test package if result is Error
+  run_type:
+    - demo
+  run_tags:
+    - tqa
+  failed_test_analysis_byAI: true # Analyze failed tests with Gemini AI
+  ai_platform: gemini # AI platform to use for analysis, supported backends: gemini, openai, deepseek, claude,
+  config_validation: false
+
+modified_testVars:
+  wanInterface: eth7
+  lanInterface: eth1
+  tr69DeviceSn: DSNW297A6E30
+  tr69DeviceOui: 304F75

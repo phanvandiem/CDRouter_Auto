@@ -53,47 +53,39 @@ pipeline {
             }
         }
 
-        stage('Run Stages If Relevant Changes Detected') {
-            when {
-                expression { env.HAS_RELEVANT_CHANGES == 'true' }
-            }
-            stages {
+    stage('Run Stages If Relevant Changes Detected') {
+        steps {
+            script {
+                if (env.HAS_RELEVANT_CHANGES == 'true') {
+                    echo "Relevant changes detected, executing pipeline steps..."
 
-                stage('Cleanup Workspace') {
-                    steps {
-                        echo 'Cleaning previous workspace and old builds...'
-                        cleanWs()
-                    }
-                }
+                    // CLEAN WORKSPACE
+                    echo 'Cleaning previous workspace and old builds...'
+                    cleanWs()
 
-                stage('Clone Repository') {
-                    steps {
-                        echo "Cloning ${params.BRANCH} from ${REPO_URL}"
-                        git(
-                            url: "${REPO_URL}",
-                            branch: "${params.BRANCH}",
-                            credentialsId: "${CREDENTIALS_ID}"
-                        )
-                    }
-                }
+                    // CLONE REPO
+                    echo "Cloning ${params.BRANCH} from ${REPO_URL}"
+                    checkout([
+                        $class: 'GitSCM',
+                        branches: [[name: "${params.BRANCH}"]],
+                        userRemoteConfigs: [[url: "${REPO_URL}", 
+                        credentialsId: "${CREDENTIALS_ID}"]]
+                    ])
 
-                stage('Copy .env Configuration') {
-                    steps {
-                        echo 'Copying .env file into workspace...'
-                        sh "cp ${ENV_FILE_SOURCE} ${WORKSPACE}/.env"
-                    }
-                }
+                    // COPY .env
+                    echo 'Copying .env file into workspace...'
+                    sh "cp ${ENV_FILE_SOURCE} ${WORKSPACE}/.env"
 
-                stage('Run Python Tests') {
-                    steps {
-                        echo 'Running Python CLI with existing venv...'
-                        sh """
-                            ${VENV_PATH}/bin/python -m scripts.main
-                        """
-                    }
+                    // RUN TESTS
+                    echo 'Running Python CLI with existing venv...'
+                    sh "${VENV_PATH}/bin/python -m scripts.main"
+
+                } else {
+                    echo "No relevant changes detected under 'run/'. Skipping pipeline steps."
                 }
             }
         }
+    }
     }
 
     post {
