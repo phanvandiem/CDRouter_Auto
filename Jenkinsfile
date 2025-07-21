@@ -20,19 +20,44 @@ pipeline {
 
 
     stages {
-        stage('Check Relevant Changes') {
-            when {
-                expression {
-                    def changes = sh(
-                        script: "git diff --name-only ${env.GIT_PREVIOUS_SUCCESSFUL_COMMIT} ${env.GIT_COMMIT}",
-                        returnStdout: true
-                    ).trim().split('\n')
-
-                    return changes.any { it.startsWith('run/') }
-                }
-            }
+        stage('Check Changes Under run/') {
             steps {
-                echo "Changes detected under 'run/', proceeding with build."
+                script {
+                    // Retrieve commit SHAs safely
+                    def prevCommit = env.GIT_PREVIOUS_SUCCESSFUL_COMMIT
+                    def currCommit = env.GIT_COMMIT
+
+                    if (!prevCommit || !currCommit) {
+                        echo "No previous commit info (first build or missing data). Proceeding with build."
+                        return
+                    }
+
+                    echo "Previous Commit: ${prevCommit}"
+                    echo "Current Commit: ${currCommit}"
+
+                    // Get changed files
+                    def changes = sh(
+                        script: "git diff --name-only ${prevCommit} ${currCommit}",
+                        returnStdout: true
+                    ).trim()
+
+                    echo "Changed files:\n${changes}"
+
+                    def changedFiles = changes.split('\n') as List
+
+                    // Check for changes under run/
+                    def hasRelevantChanges = changedFiles.any { it.startsWith('run/') }
+
+                    if (!hasRelevantChanges) {
+                        echo "No changes under 'run/' detected. Exiting pipeline gracefully."
+                        // Exit pipeline cleanly without marking as failure
+                        currentBuild.result = 'SUCCESS'
+                        // End the build
+                        exit 0
+                    } else {
+                        echo "Changes under 'run/' detected. Proceeding with pipeline execution."
+                    }
+                }
             }
         }
         

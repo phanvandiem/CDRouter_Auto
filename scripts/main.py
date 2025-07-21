@@ -157,7 +157,7 @@ def perform_firmware_upgrade(master_run_config, master_device_info, cdrtconnecto
 
     # Validate firmware version if specified
     if fwversion and fwversion != "":
-        print_level(2, "Validating firmware version after upgrade...")
+        print_level(2, "Validating firmware version after upgrade.....")
         if not validate_firmware_version(master_run_config, cdrtconnector, fwversion):
             print_level(
                 3,
