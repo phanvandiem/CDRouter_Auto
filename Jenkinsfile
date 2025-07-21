@@ -16,6 +16,7 @@ pipeline {
         CREDENTIALS_ID = 'bitbucket' // replace with your credentials ID
         VENV_PATH = '/home/jenkins/.venv' // adjust to your venv location
         ENV_FILE_SOURCE = '/home/jenkins/.env' // adjust to your .env location
+        HAS_RELEVANT_CHANGES = 'false'
     }
 
 
@@ -28,14 +29,11 @@ pipeline {
                     def currCommit = env.GIT_COMMIT
 
                     if (!prevCommit || !currCommit) {
-                        echo "No previous commit info (first build or missing data). Proceeding with build."
+                        echo "No previous commit info; proceeding with build."
+                        HAS_RELEVANT_CHANGES = 'true'
                         return
                     }
 
-                    echo "Previous Commit: ${prevCommit}"
-                    echo "Current Commit: ${currCommit}"
-
-                    // Get changed files
                     def changes = sh(
                         script: "git diff --name-only ${prevCommit} ${currCommit}",
                         returnStdout: true
@@ -45,23 +43,21 @@ pipeline {
 
                     def changedFiles = changes.split('\n') as List
 
-                    // Check for changes under run/
-                    def hasRelevantChanges = changedFiles.any { it.startsWith('run/') }
-
-                    if (!hasRelevantChanges) {
-                        echo "No changes under 'run/' detected. Exiting pipeline gracefully."
-                        // Exit pipeline cleanly without marking as failure
-                        currentBuild.result = 'SUCCESS'
-                        // End the build
-                        exit 0
+                    if (changedFiles.any { it.startsWith('run/') }) {
+                        HAS_RELEVANT_CHANGES = 'true'
+                        echo "Relevant changes detected under 'run/'."
                     } else {
-                        echo "Changes under 'run/' detected. Proceeding with pipeline execution."
+                        HAS_RELEVANT_CHANGES = 'false'
+                        echo "No relevant changes under 'run/'. Skipping subsequent stages."
                     }
                 }
             }
         }
         
         stage('Cleanup Workspace') {
+            when {
+                expression { env.HAS_RELEVANT_CHANGES == 'true' }
+            }
             steps {
                 echo 'Cleaning previous workspace and old builds...'
                 cleanWs()
@@ -69,6 +65,9 @@ pipeline {
         }
 
         stage('Clone Repository') {
+            when {
+                expression { env.HAS_RELEVANT_CHANGES == 'true' }
+            }
             steps {
                 echo "Cloning ${params.BRANCH} from ${REPO_URL}"
                 git(
@@ -80,6 +79,9 @@ pipeline {
         }
 
         stage('Copy .env Configuration') {
+            when {
+                expression { env.HAS_RELEVANT_CHANGES == 'true' }
+            }
             steps {
                 echo 'Copying .env file into workspace...'
                 sh "cp ${ENV_FILE_SOURCE} ${WORKSPACE}/.env"
@@ -87,6 +89,9 @@ pipeline {
         }
 
         stage('Run Python Tests') {
+            when {
+                expression { env.HAS_RELEVANT_CHANGES == 'true' }
+            }
             steps {
                 echo 'Running Python CLI with existing venv...'
                 // Use venv's python directly for clarity and avoiding "source"
@@ -99,7 +104,17 @@ pipeline {
 
     post {
         always {
+            // Archive reports if they exist
             archiveArtifacts artifacts: '**/reports/**/*', allowEmptyArchive: true
+
+            // Summarize pipeline execution status clearly
+            script {
+                if (env.HAS_RELEVANT_CHANGES == 'true') {
+                    echo "Pipeline executed due to relevant changes."
+                } else {
+                    echo "Pipeline skipped execution due to no relevant changes."
+                }
+            }
         }
         success {
             echo 'Pipeline completed successfully!'
