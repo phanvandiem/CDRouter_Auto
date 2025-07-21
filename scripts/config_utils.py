@@ -16,7 +16,6 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(ROOT_DIR)
 
 from lib.cdrtConnector import cdrtConnector
-
 # import internal libraries
 from lib.config_loader import load_run_configs
 from lib.OneWeb import OneWeb
@@ -39,11 +38,12 @@ def check_type_included(type_list: list, target_type: str) -> bool:
 
 
 def get_the_latest_yaml_file(directory: str) -> str:
-    """Get the most recently modified YAML file in the specified directory."""
+    """Get the latest YAML file in the specified directory based on the name pattern."""
     yaml_files = list(Path(directory).glob("*.yaml"))
     if not yaml_files:
         raise FileNotFoundError(f"No YAML files found in {directory}")
-    latest_file = max(yaml_files, key=lambda x: x.stat().st_mtime)
+    # latest_file = max(yaml_files, key=lambda x: x.stat().st_mtime)
+    latest_file = max(yaml_files, key=lambda x: x.name)
     return str(latest_file)
 
 

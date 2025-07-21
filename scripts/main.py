@@ -210,7 +210,7 @@ def handle_pre_configuration(test, master_run_config, cdrtconnector):
             )
             preconfiglist.remove(precfg)
             print_level(3, "Waiting for the device to stabilize after reboot or factory reset....")
-            countdown(180)
+            countdown_with_eta(180)
 
     print_json(preconfiglist, "Remaining Pre-Configuration List")
 
@@ -352,7 +352,7 @@ def main():
         print_level(2, "Config filename is given. Using provided configuration.")
         config_file = sys.argv[1]
     else:
-        print_level(2, "No arguments provided. Using auto configuration.")
+        print_level(2, "No arguments provided. Using the latest configuration file (sorted by name).")
         config_file = "auto"
     # Load and validate configuration
     master_run_config, dev_relative_path, dev_report_path = load_and_validate_config(config_file=config_file)

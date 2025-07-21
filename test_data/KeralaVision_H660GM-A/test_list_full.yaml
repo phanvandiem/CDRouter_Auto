@@ -3,7 +3,6 @@
     description: CDRouter's Top 100 Test Cases for IPv4
     type: 
       - basic
-      - demo
     pre_config:
       - name: restore_factory_default
         description: Restore factory defaults before running the test
@@ -72,6 +71,7 @@
     description: Application layer tests for IPv4
     type: 
       - basic
+      - demo
     pre_config:
       - name: reboot_device
         description: Reboot the device before running the test

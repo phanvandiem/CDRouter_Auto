@@ -18,7 +18,24 @@ pipeline {
         ENV_FILE_SOURCE = '/home/jenkins/.env' // adjust to your .env location
     }
 
+
     stages {
+        stage('Check Relevant Changes') {
+            when {
+                expression {
+                    def changes = sh(
+                        script: "git diff --name-only ${env.GIT_PREVIOUS_SUCCESSFUL_COMMIT} ${env.GIT_COMMIT}",
+                        returnStdout: true
+                    ).trim().split('\n')
+
+                    return changes.any { it.startsWith('run/') }
+                }
+            }
+            steps {
+                echo "Changes detected under 'run/', proceeding with build."
+            }
+        }
+        
         stage('Cleanup Workspace') {
             steps {
                 echo 'Cleaning previous workspace and old builds...'

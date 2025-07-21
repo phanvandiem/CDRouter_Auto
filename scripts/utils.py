@@ -15,6 +15,15 @@ from docx import Document
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(ROOT_DIR)
 
+# Function to perform a countdown with estimated time of arrival (ETA)
+def countdown_with_eta(t, delta=10):
+    start = time.time()
+    for remaining in range(t, 0, -delta):
+        elapsed = time.time() - start
+        eta = remaining
+        print(f"Remaining: {eta}s | Elapsed: {int(elapsed)}s", flush=True)
+        time.sleep(delta)
+
 
 # define the countdown func.
 def countdown(t):

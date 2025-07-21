@@ -118,7 +118,7 @@ def device_upgrade_firmware(
     """Upgrade the firmware on the CDRouter device."""
     devinfo = get_device_info(run_config)
     cdrtdevname = get_cdrt_device_name(devinfo)
-    devlogin = get_dev_login_credentials(devinfo)
+    devlogin = get_dev_login_credentials(run_config)
     devapi = get_dev_mgmt_api(devinfo)
     try:
         devconn = cdrtconnector.connect_device(cdrtdevname)
@@ -153,7 +153,7 @@ def device_upgrade_firmware(
             time.sleep(1)
             devWeb.ont_upgrade_firmware(filename=fwname, filepath=firmware_path)
             print("Waiting for the device to reboot and come online...")
-            countdown(120)  # Wait for 2 minutes
+            countdown_with_eta(120)  # Wait for 2 minutes
             loginurl = f"http://{CDROUTER_IP}:{devconn.proxy_port}/login"
             retry_max = 5
             retry_count = 1
@@ -179,7 +179,7 @@ def validate_firmware_version(
     """Validate the firmware version on the device."""
     devinfo = get_device_info(run_config)
     cdrtdevname = get_cdrt_device_name(devinfo)
-    devlogin = get_dev_login_credentials(devinfo)
+    devlogin = get_dev_login_credentials(run_config)
     devapi = get_dev_mgmt_api(devinfo)
     try:
         devconn = cdrtconnector.connect_device(cdrtdevname)
