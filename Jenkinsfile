@@ -13,13 +13,20 @@ pipeline {
 
     environment {
         REPO_URL = 'https://bitbucket.dasanns.com/scm/ats/cdrouter-automation.git'
-        CREDENTIALS_ID = 'bitbucket' // replace with your credentials ID
-        VENV_PATH = '/home/jenkins/.venv' // adjust to your venv location
-        ENV_FILE_SOURCE = '/home/jenkins/.env' // adjust to your .env location
-        HAS_RELEVANT_CHANGES = 'false'
+        CREDENTIALS_ID = 'bitbucket' // your Jenkins credentials ID for Bitbucket
+        VENV_PATH = '/home/jenkins/.venv' // adjust as needed
+        ENV_FILE_SOURCE = '/home/jenkins/.env' // adjust as needed
     }
 
     stages {
+        stage('Initialize') {
+            steps {
+                script {
+                    // Declare global variable for gating
+                    hasRelevantChanges = false
+                }
+            }
+        }
 
         stage('Check Changes Under run/') {
             steps {
@@ -28,8 +35,8 @@ pipeline {
                     def currCommit = env.GIT_COMMIT
 
                     if (!prevCommit || !currCommit) {
-                        echo "No previous commit info; proceeding with build."
-                        env.HAS_RELEVANT_CHANGES = 'true'
+                        echo "No previous commit info available, proceeding with build by default."
+                        hasRelevantChanges = true
                         return
                     }
 
@@ -43,45 +50,41 @@ pipeline {
                     def changedFiles = changes.split('\n') as List
 
                     if (changedFiles.any { it.startsWith('run/') }) {
-                        env.HAS_RELEVANT_CHANGES = 'true'
-                        echo "Relevant changes detected under 'run/'."
+                        hasRelevantChanges = true
+                        echo "✅ Relevant changes detected under 'run/'. Proceeding with pipeline."
                     } else {
-                        env.HAS_RELEVANT_CHANGES = 'false'
-                        echo "No relevant changes under 'run/'. Skipping subsequent stages."
+                        echo "⚠️ No relevant changes under 'run/'. Skipping subsequent stages."
                     }
                 }
             }
         }
 
-    stage('Run Stages If Relevant Changes Detected') {
-        steps {
-            script {
-                if (env.HAS_RELEVANT_CHANGES == 'true') {
-                    echo "Relevant changes detected, executing pipeline steps..."
-
-                    // CLEAN WORKSPACE
-                    echo 'Cleaning previous workspace and old builds...'
+        stage('Run Pipeline Steps') {
+            when {
+                expression { hasRelevantChanges }
+            }
+            steps {
+                script {
+                    echo '🧹 Cleaning workspace...'
                     cleanWs()
 
-                    // CLONE REPO
-                    echo "Cloning ${params.BRANCH} from ${REPO_URL}"
+                    echo "🔄 Cloning branch '${params.BRANCH}' from ${REPO_URL}..."
                     checkout([
                         $class: 'GitSCM',
                         branches: [[name: "${params.BRANCH}"]],
-                        userRemoteConfigs: [[url: "${REPO_URL}", 
-                        credentialsId: "${CREDENTIALS_ID}"]]
+                        userRemoteConfigs: [[
+                            url: "${REPO_URL}",
+                            credentialsId: "${CREDENTIALS_ID}"
+                        ]]
                     ])
 
-                    // COPY .env
-                    echo 'Copying .env file into workspace...'
+                    echo '📋 Copying .env file into workspace...'
                     sh "cp ${ENV_FILE_SOURCE} ${WORKSPACE}/.env"
 
-                    // RUN TESTS
-                    echo 'Running Python CLI with existing venv...'
-                    sh "${VENV_PATH}/bin/python -m scripts.main"
-
-                } else {
-                    echo "No relevant changes detected under 'run/'. Skipping pipeline steps."
+                    echo '🐍 Running Python CLI using existing venv...'
+                    sh """
+                        ${VENV_PATH}/bin/python -m scripts.main
+                    """
                 }
             }
         }
@@ -90,21 +93,22 @@ pipeline {
 
     post {
         always {
+            echo "📦 Archiving reports if present..."
             archiveArtifacts artifacts: '**/reports/**/*', allowEmptyArchive: true
 
             script {
-                if (env.HAS_RELEVANT_CHANGES == 'true') {
-                    echo "Pipeline executed due to relevant changes."
+                if (hasRelevantChanges) {
+                    echo "✅ Pipeline executed due to relevant changes."
                 } else {
-                    echo "Pipeline skipped execution due to no relevant changes."
+                    echo "ℹ️ Pipeline skipped due to no relevant changes."
                 }
             }
         }
         success {
-            echo 'Pipeline completed successfully!'
+            echo '🎉 Pipeline completed successfully!'
         }
         failure {
-            echo 'Pipeline failed.'
+            echo '❌ Pipeline failed.'
         }
     }
 }

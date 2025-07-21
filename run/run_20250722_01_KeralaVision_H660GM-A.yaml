@@ -3,9 +3,15 @@ device_info:
   customer: KeralaVision
   model: H660GM-A
 
+<<<<<<< HEAD
+auto_upgrade_fw: true
+firmware_info:
+  fwversion_validation: true
+=======
 auto_upgrade_fw: false
 firmware_info:
   fwversion_validation: false
+>>>>>>> origin/master
   version: 2.12-0083
   location: http://artifact.dasanns.com/tftpboot/H660X/ER-BR/EN752x_2025/KeralaVision_MP/2.12-0083.07/
   filename: G_ONU_N_Dewberry_2.12-0083.07.encrypted.signed.x
