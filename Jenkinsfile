@@ -30,7 +30,7 @@ pipeline {
 
                     if (!prevCommit || !currCommit) {
                         echo "No previous commit info; proceeding with build."
-                        HAS_RELEVANT_CHANGES = 'true'
+                        env.HAS_RELEVANT_CHANGES = 'true'
                         return
                     }
 
@@ -44,10 +44,10 @@ pipeline {
                     def changedFiles = changes.split('\n') as List
 
                     if (changedFiles.any { it.startsWith('run/') }) {
-                        HAS_RELEVANT_CHANGES = 'true'
+                        env.HAS_RELEVANT_CHANGES = 'true'
                         echo "Relevant changes detected under 'run/'."
                     } else {
-                        HAS_RELEVANT_CHANGES = 'false'
+                        env.HAS_RELEVANT_CHANGES = 'false'
                         echo "No relevant changes under 'run/'. Skipping subsequent stages."
                     }
                 }
