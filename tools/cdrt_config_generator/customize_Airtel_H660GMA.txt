@@ -1,0 +1,96 @@
+####### config wan1
+testvar wanInterface 					 eth3
+testvar wanMode 						 PPPoE
+testvar pppoeUser 						 newuser@airtelbroadband.in
+testvar pppoePassword 					 newpassword
+testvar wanVlanId 						 100
+####### Configure the pppoeAcName in case customer request the BRAS lock function
+testvar pppoeAcName 					 AIRTEL-ABC
+####### use the below 8 variables if the customer is using DNS Lock function. If not, comment all wanDns related variables
+# testvar wanDnsServer                     103.199.160.80
+# testvar wanBackupDnsServer               103.160.195.230
+# testvar wanBackupDnsServer2              103.140.17.242
+# testvar wanBackupDnsServer3              103.153.93.230
+# testvar ipv6WanDnsServer                 2001:df7:4d80:31::13:8754
+# testvar ipv6WanBackupDnsServer           2001:df7:4d80:32::13:8754
+# testvar ipv6WanBackupDnsServer2          2001:df7:4d80:33::13:8754
+# testvar ipv6WanBackupDnsServer3          2001:df7:4d80:34::13:8754
+####### The below IP and dnsHostname is used for acs domain resolution
+testvar dnsHostname1                     test1.cdroutertest.com
+testvar dnsIp1                           5.5.5.5
+testvar dnsHostname2                     test2.cdroutertest.com
+testvar dnsIp2                           6.6.6.6
+testvar dnsHostname3 					 tms.airtelbroadband.in
+testvar dnsIp3 							 10.10.10.1
+testvar dnsHostname4 					 broadband-mqtt.airtel.com
+testvar dnsIp4 							 10.10.10.2
+testvar dnsHostname5 					 broadband-rest.airtel.com.in
+testvar dnsIp5 							 10.10.10.2
+testvar dnsHostname6 					 0.in.pool.ntp.org
+testvar dnsIp6 							 7.7.7.1
+testvar dnsHostname7 					 1.in.pool.ntp.org
+testvar dnsIp7 							 7.7.7.2
+testvar dnsHostname8 					 2.in.pool.ntp.org
+testvar dnsIp8 							 7.7.7.3
+testvar dnsHostname9 					 3.in.pool.ntp.org
+testvar dnsIp9 							 7.7.7.4
+testvar supportsDnsProxy                 yes
+testvar supportsDnsCaching               no
+testvar lanInterface					 eth1
+testvar dhcpClientLeaseTime              600
+testvar ipv6WanMode                      PPPoE
+testvar ipv6PPPoEAddressMode             DHCP
+testvar acsPort                          8103
+testvar acsDomain                        tms.airtelbroadband.in
+testvar acsDefaultUser                   airtelacs
+testvar acsDefaultPassword               airtelacs
+testvar acsCpeDefaultUser                admin	
+testvar acsCpeDefaultPassword            admin
+testvar tr69DeviceOui                    9C65EE
+testvar tr69DeviceSn                     DSNW267745D8
+testvar lanDnsServer                     192.168.1.1
+testvar lanStaticDns                     yes
+testvar dhcpClientStart                  192.168.1.2
+testvar dhcpClientEnd                    192.168.1.254
+testvar dhcpClientReservedIp1            192.168.1.201
+testvar dhcpClientReservedIp2            192.168.1.202
+testvar dhcpClientReservedIp3            192.168.1.203
+testvar dhcpClientReservedIp4            192.168.1.204
+testvar dhcpClientReservedIp5            192.168.1.205
+testvar dhcpClientReservedMac1           b0:75:0c:01:01:01
+testvar dhcpClientReservedMac2           b0:75:0c:02:02:02
+testvar dhcpClientReservedMac3           b0:75:0c:03:03:03
+testvar dhcpClientReservedMac4           b0:75:0c:04:04:04
+testvar dhcpClientReservedMac5           b0:75:0c:05:05:05
+testvar staticRouteLanNextHop1           192.168.1.220
+testvar virtualTcpServices               yes
+testvar virtualTcpServicePort1           2121
+testvar virtualTcpServiceHost1        	 192.168.1.101
+testvar virtualTcpServiceLanPort1        21
+testvar virtualTcpServicePort2           2525
+testvar virtualTcpServiceHost2        	 192.168.1.102
+testvar virtualTcpServiceLanPort2        25
+testvar virtualTcpServicePort3           7979
+testvar virtualTcpServiceHost3        	 192.168.1.103
+testvar virtualTcpServiceLanPort3        79
+testvar virtualUdpServices               yes
+testvar virtualUdpServicePort1           6969
+testvar virtualUdpServiceHost1        	 192.168.1.111
+testvar virtualUdpServiceLanPort1        69
+testvar virtualUdpServicePort2           1616
+testvar virtualUdpServiceHost2        	 192.168.1.112
+testvar virtualUdpServiceLanPort2        161
+testvar virtualUdpServicePort3           1626
+testvar virtualUdpServiceHost3        	 192.168.1.113
+testvar virtualUdpServiceLanPort3        162
+testvar lanDmzHost                    	 192.168.1.254
+testvar lanDmzTcpPortExceptions          113
+testvar lanDmzUdpPortExceptions          1234
+testvar lanDmzIpProtoExceptions          2,47
+testvar lanDmzSupportsIcmp               no
+testvar supportsIPv6                     yes
+testvar inboundH323Host                  192.168.1.222
+testvar ipv6LanMode                      autoconf
+######## config wan2 (in case of using multiple WAN). Comment the below testvars if not use multiple WAN
+# testvar wanInterface 					 eth3
+# testvar wanMode 						 DHCP

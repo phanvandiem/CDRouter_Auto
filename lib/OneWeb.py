@@ -19,7 +19,7 @@ from .utils import *
 class OneWeb():
     """Connection object to interact with the Oneweb server."""
     def __init__(self, ip='192.168.1.1', http_port=80, https_port=443, user="admin", 
-                    passwd="", url="/dm", timeout=120, ssl=False, verify=False):
+                    passwd="", url="/dm", timeout=120, ssl=False, verify=False, base64_encoded=True):
 
         self.ip = ip
         self.http_port = http_port
@@ -36,6 +36,7 @@ class OneWeb():
         self.timeout = timeout
         self.base_url = ""
         self.web_session = None
+        self.base64_encoded = base64_encoded
         self.__set_base_url__()
         self.__create_web_session__()
 
@@ -132,9 +133,12 @@ class OneWeb():
                 return False
 
             # Prepare login data
-            passwdbase64 = base64.b64encode(
-                self.password.encode('utf-8')
-            ).decode('utf-8')
+            if self.base64_encoded:
+                passwdbase64 = base64.b64encode(
+                    self.password.encode('utf-8')
+                ).decode('utf-8')
+            else:
+                passwdbase64 = self.password
             
             login_payload = {
                 "Login": {
@@ -161,6 +165,7 @@ class OneWeb():
             # Parse the response
             try:
                 data = response.json()
+                # print(f"DEBUG: {data}")
                 self.bearer = data["Login"]["data"]["login"]["authenticatedToken"]
                 
                 # Update headers with the new bearer token

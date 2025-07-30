@@ -15,7 +15,7 @@ def analyze_failed_test(
             test_description,
             full_test_logs,
             GOOGLEAI_API_KEY,
-            model="gemini-2.0-flash-lite",
+            model="gemini-2.5-flash-lite-preview-06-17",
         )
     elif ai_platform == "openai":
         return analyze_test_issue_via_openai(

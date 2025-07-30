@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # import libraries
+from asyncio import subprocess
 import hashlib
 import os
 import sys
@@ -58,6 +59,7 @@ def set_dev_config(run_config: dict, cdrtconnector: object, devcfg_section: str)
                 user=devlogin.get("username"),
                 passwd=devlogin.get("password"),
                 http_port=devconn.proxy_port,
+                base64_encoded=devlogin.get("base64_encoded", True)
             )
         # Uncomment the following lines if you want to use ZNIDWeb or CxWeb APIs
         # elif devapi.lower() == "znidweb":
@@ -94,3 +96,25 @@ def set_dev_config(run_config: dict, cdrtconnector: object, devcfg_section: str)
     except Exception as e:
         print(f"Error setting device configuration: {e}")
         return False
+
+
+# Function to set preset CLI commands
+def set_preset_cli_commands(run_config: dict) -> bool:
+    """Set preset CLI commands for device configuration."""
+    run_options = run_config.get("run_options", {})
+    use_preset_cli = run_options.get("use_preset_cli", False)
+    if not use_preset_cli:
+        print("Preset CLI commands are not enabled in the run configuration.")
+        return True
+    preset_clis = run_options.get("preset_clis", [])
+    if not preset_clis:
+        print("No preset CLI commands found in the configuration. Skipping execution.")
+        return True
+    print_json(preset_clis, "Preset CLI Commands")
+
+    # Using a subprocess call to execute the preset CLI commands
+    for command in preset_clis:
+        print(f"Executing command: {command['command']}")
+        subprocess.run(command['command'], shell=True)
+
+    return True

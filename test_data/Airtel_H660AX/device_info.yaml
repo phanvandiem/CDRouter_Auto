@@ -1,0 +1,15 @@
+device:
+  model: H660AX
+  customer: Airtel
+  cdrt_devicename: Airtel_H660AX_5VT
+  device_type: gpon_onu
+  mgmt_interface:
+    api: OneWeb # or ZNIDWeb
+    credentials:
+      username: admin
+      password: admin
+      base64_encoded: true
+  capabilities:
+    - ethernet
+    - wifi
+    - voip

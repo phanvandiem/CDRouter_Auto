@@ -86,8 +86,100 @@ else (no)
 
 1. Place or update run configuration YAML in `run/`.
 2. Place or update device/test YAMLs in `test_data/<device>/`.
-3. Run the main script: `python scripts/main2.py` (or via Jenkins pipeline).
+3. Run the main script: `python scripts/main.py` (or via Jenkins pipeline).
 4. Review results in `reports/` (Excel, Word, CSV).
+
+### Step-by-Step Execution at local machine 
+1. **Prerequisites**: Ensure you have Python 3.10+ installed, git and vscode editor (optional).
+   - Install Python from [python.org](https://www.python.org/downloads/).
+   - Install git from [git-scm.com](https://git-scm.com/downloads).
+   - Optionally, install Visual Studio Code from [code.visualstudio.com](https://code.visualstudio.com/).
+
+2. **Clone the Repository**: Ensure you have the latest code.
+   ```bash
+   git clone https://bitbucket.dasanns.com/scm/ats/cdrouter-automation.git
+   ```
+   
+3. **Create a Virtual Environment** (optional but recommended):
+   ```bash
+   cd cdrouter-automation
+   python -m venv .venv
+   ```
+   Activate the virtual environment:
+   ```bash
+   source .venv/bin/activate  # On Linux/Mac
+   ```
+   or for Windows:
+   ```bash
+   `.venv\Scripts\activate`
+   ```
+   or in VSCode terminal (PowerShell), you can use:
+   ```bash
+   & D:\cdrouter-automation\.venv\Scripts\Activate.ps1 
+   ```
+
+4. **Install Dependencies**: Use `pip` to install required packages.
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **Set Environment Variables**: Create a `.env` file in the root directory with necessary configurations (e.g., CDRouter API credentials).
+   ```plaintext
+	CDROUTER_BASE_URL=http://10.72.203.99/
+	CDROUTER_TOKEN=48914299
+	CDROUTER_IP=10.72.203.99
+	APPLE_IP=10.55.2.202
+	GOOGLEAI_API_KEY=your_google_ai_api_key
+	OPENAI_API_KEY=your_openai_api_key
+	DEEPSEEK_API_KEY=your_deepseek_api_key
+	CLAUDE_API_KEY=your_claude_api_key
+	EMAIL_SENDER=your_gmail_address@gmail.com
+	EMAIL_APP_PASSWORD=your_gmail_app_password # Generate this from your Google account security settings
+	EMAIL_RECIPIENTS=list_of_recipients_emails_separated_by_commas # e.g., recipient1@example.com,recipient2@example.com
+   ```
+
+6. **Prepare Configuration**: Place your run configuration YAML in the `run/` directory and device-specific YAMLs in `test_data/<device>/`.
+
+7. **Run the Automation**: Execute the main script
+   ```bash
+   python -m scripts.main  # Use the latest configuration
+   ```
+   or
+   ```bash
+   python -m scripts.main yaml_filename.yaml # Specify a particular YAML file
+   ```
+8. **Review Results**: Check the `reports/` directory for generated reports after the run completes.
+
+### Step-by-Step Execution at Jenkins
+1. **Clone the Repository**: Clone the source code branch that is dedicated for Jenkins automation. (currently `develop` branch)
+   ```bash
+   git clone -b develop https://bitbucket.dasanns.com/scm/ats/cdrouter-automation.git
+   ```
+
+2. **Prepare Configuration**: Place your run configuration YAML in the `run/` directory.
+   - Ensure the YAML file is named appropriately (e.g., `run_20250722_01_KeralaVision_H660GM-A.yaml`).
+   - Place device-specific YAMLs in `test_data/<device>/` (if not exits)
+
+3. **Commit Changes**: Commit any changes to the current branch.
+   ```bash
+   git add .
+   git commit -m "JIRA-KEY (ACTM-XXX) Update run configuration and device YAMLs"
+   ```
+
+4. **Push Changes**: Push the changes to the remote repository.
+   ```bash
+   git push origin develop
+   ```
+
+5. **Trigger Jenkins Job**:
+   - After pushing the changes, Jenkins will automatically trigger the job (with polling SCM every 3 minutes).
+   - Alternatively, you can manually trigger the job from the Jenkins dashboard.
+   - Please note that the Jenkins job is configured to run the latest YAML file in the `run/` directory.
+   - If there is no change under run/ directory, it will trigger the job but not execute the tests. You can check the Jenkins console output for details.
+
+6. **Monitor the Job**:
+   - You can monitor the job progress in Jenkins. The console output will show the execution steps and any errors encountered.
+   - After the job completes, it will generate reports and attach them to the Jenkins job's artifacts and send an email notification to the configured recipients.
 
 ### Notable Conventions & Patterns
 
@@ -104,4 +196,4 @@ else (no)
 - `python-docx`, `openpyxl`, `pandas`, `PyYAML`, `requests`, `dotenv`, and others (see `requirements.txt`)
 
 ---
-For more details, see the code in `scripts/main2.py` and supporting modules in `lib/` and `scripts/`.
+For more details, see the code in `scripts/main.py` and supporting modules in `lib/` and `scripts/`.

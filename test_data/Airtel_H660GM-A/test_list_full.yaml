@@ -1,0 +1,150 @@
+# test package naming convention: customer_model_packageName
+  - name: Airtel-H660GMA-Top-100v4
+    description: CDRouter's Top 100 Test Cases for IPv4
+    type: 
+      - basic
+      - demo
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-Top-100v6
+    description: CDRouter's Top 100 Test Cases for IPv6
+    type: 
+      - basic
+      - demo
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-PPPoEv4
+    description: PPPoE functionality tests for IPv4
+    type: 
+      - basic
+      - pppoe
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-PPPoEv6
+    description: PPPoE functionality tests for IPv6
+    type: 
+      - basic
+      - pppoev6
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-DHCPv4-client
+    description: DHCP client tests for IPv4
+    type: 
+      - basic
+      - dhcp
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+      - name: change_wan_mode
+        description: Change WAN mode to DHCP for client tests
+  - name: Airtel-H660GMA-DHCPv6-client
+    description: DHCP client tests for IPv6
+    type: 
+      - basic
+      - dhcp
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-DHCPv4-server
+    description: DHCP server tests for IPv4
+    type: 
+      - basic
+      - dhcp
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+      - name: set_dhcp_server
+        description: Modify DHCP server configuration to match test requirements
+      - name: set_dhcp_reservation
+        description: Add DHCP reservation entries for specific clients
+  - name: Airtel-H660GMA-DHCPv6-server
+    description: DHCP server tests for IPv6
+    type: 
+      - basic
+      - dhcp
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-Applicationv4
+    description: Application layer tests for IPv4
+    type: 
+      - basic
+      - demo
+    pre_config:
+      - name: reboot_device
+        description: Reboot the device before running the test
+      - name: set_dmz
+        description: Enable DMZ for application layer tests
+      - name: set_port_forwarding_tcp
+        description: Add port forwarding rules for specific applications
+      - name: set_port_forwarding_udp
+        description: Add port forwarding rules for specific applications
+  - name: Airtel-H660GMA-Applicationv6
+    description: Application layer tests for IPv6
+    type: 
+      - advanced
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-DNSv4
+    description: DNS functionality tests for IPv4
+    type: 
+      - basic
+      - dns
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-DNSv6
+    description: DNS functionality tests for IPv6
+    type: 
+      - basic
+      - dns
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-Multicastv4
+    description: Multicast functionality tests for IPv4
+    type: 
+      - advanced
+      - multicast
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+      - name: enable_igmp_proxy
+        description: Enable igmp proxy on default wan interface for the test
+  - name: Airtel-H660GMA-Multicastv6
+    description: Multicast functionality tests for IPv6
+    type: 
+      - advanced
+      - multicast
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-Securityv4
+    description: Security feature tests for IPv4
+    type: 
+      - advanced
+      - security
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-Securityv6
+    description: Security feature tests for IPv6
+    type: 
+      - advanced
+      - security
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test
+  - name: Airtel-H660GMA-TR069-CWMP
+    description: TR-069 CWMP protocol tests
+    type: 
+      - advanced
+      - tr069
+    pre_config:
+      - name: restore_factory_default
+        description: Restore factory defaults before running the test  

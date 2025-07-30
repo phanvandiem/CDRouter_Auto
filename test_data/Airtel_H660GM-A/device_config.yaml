@@ -1,0 +1,81 @@
+restore_factory_default:
+  functionName: restore_factory_default
+reboot_device:
+  functionName: reboot_device
+change_wan_mode:
+  functionName: cdrt_change_wan_mode_to_dhcp
+  wanIndex: 0
+  vlanMode: TAG # can be UNTAG
+  vlanId: 100
+  vlanCoS: 0
+set_dhcp_server:
+  functionName: cdrt_modify_dhcp_server_config
+  dhcpClientLeaseTime: 600
+  dhcpClientStart: 192.168.1.2
+  dhcpClientEnd: 192.168.1.254
+set_dhcp_reservation:
+  functionName: cdrt_add_dhcp_reservation_entries
+  list_items:
+  - dhcpClientReservedIp1: 192.168.1.201
+    dhcpClientReservedMac1: 00:00:00:01:01:01
+    index: 1
+  - dhcpClientReservedIp2: 192.168.1.202
+    dhcpClientReservedMac2: 00:00:00:01:01:02
+    index: 2
+  - dhcpClientReservedIp3: 192.168.1.203
+    dhcpClientReservedMac3: 00:00:00:01:01:03
+    index: 3
+  - dhcpClientReservedIp4: 192.168.1.204
+    dhcpClientReservedMac4: 00:00:00:01:01:04
+    index: 4
+  - dhcpClientReservedIp5: 192.168.1.205
+    dhcpClientReservedMac5: 00:00:00:01:01:05
+    index: 5
+set_port_forwarding_tcp:
+  functionName: cdrt_add_port_forwarding_tcp_rules
+  # if WanIndex is not specified, it will be set to 1
+  list_items:
+    - virtualTcpServicePort1: 2121
+      virtualTcpServiceHost1: 192.168.1.101
+      virtualTcpServiceLanPort1: 21
+      cdrtidx: 1
+      index: 1
+      wanIndex: 0
+    - virtualTcpServicePort2: 2525
+      virtualTcpServiceHost2: 192.168.1.102
+      virtualTcpServiceLanPort2: 25
+      cdrtidx: 2
+      index: 2
+      wanIndex: 0
+    - virtualTcpServicePort3: 7979
+      virtualTcpServiceHost3: 192.168.1.103
+      virtualTcpServiceLanPort3: 79
+      cdrtidx: 3
+      index: 3
+      wanIndex: 0
+set_port_forwarding_udp:
+  functionName: cdrt_add_port_forwarding_udp_rules
+  # if WanIndex is not specified, it will be set to 1
+  list_items:
+    - virtualUdpServicePort1: 6969
+      virtualUdpServiceHost1: 192.168.1.201
+      virtualUdpServiceLanPort1: 69
+      cdrtidx: 1
+      index: 4
+      wanIndex: 0
+    - virtualUdpServicePort2: 1616
+      virtualUdpServiceHost2: 192.168.1.202
+      virtualUdpServiceLanPort2: 161
+      cdrtidx: 2
+      index: 5
+      wanIndex: 0
+    - virtualUdpServicePort3: 1626
+      virtualUdpServiceHost3: 192.168.1.203
+      virtualUdpServiceLanPort3: 162
+      cdrtidx: 3
+      index: 6
+      wanIndex: 0
+set_dmz:
+  functionName: cdrt_set_dmz
+  lanDmzHost: 192.168.1.254
+  wanIndex: 0

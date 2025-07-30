@@ -37,6 +37,11 @@ run_options:
   failed_test_analysis_byAI: true # Analyze failed tests with Gemini AI
   ai_platform: gemini # AI platform to use for analysis, supported backends: gemini, openai, deepseek, claude,
   config_validation: false
+  use_preset_cli: false # Use preset CLI commands for power on/off (in case new device does not support WEB API)
+  preset_clis:
+    - name: power-reboot
+      command: curl -X POST http://localhost:8080/api/v1/device/power-off && sleep 5 && curl -X POST http://localhost:8080/api/v1/device/power-on
+  email_notification: true # Send email notification after the test run
 
 modified_testVars:
   wanInterface: eth7

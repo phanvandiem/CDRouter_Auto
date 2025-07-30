@@ -1,0 +1,15 @@
+device:
+  model: H660GM-A
+  customer: Airtel
+  cdrt_devicename: Airtel_H660GM-A
+  device_type: gpon_onu
+  mgmt_interface:
+    api: OneWeb # or ZNIDWeb
+    credentials:
+      username: admin
+      password: admin
+      base64_encoded: false
+  capabilities:
+    - ethernet
+    - wifi
+    - voip

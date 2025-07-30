@@ -8,6 +8,7 @@ device:
     credentials:
       username: cht
       password: CHT_TEMPLATE # could be fixed value or SERIAL_NUMBER or CHT_TEMPLATE
+      base64_encoded: true
   capabilities:
     - ethernet
     - wifi

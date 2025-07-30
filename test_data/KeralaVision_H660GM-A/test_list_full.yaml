@@ -1,8 +1,10 @@
 # test package naming convention: customer_model_packageName
+# all the test packages should be created on CDRouter. If the test is not available on CDRouter, script will skip and continue with the next test.
   - name: KVBL-H660GMA-Top-100v4
     description: CDRouter's Top 100 Test Cases for IPv4
     type: 
       - basic
+      - demo
     pre_config:
       - name: restore_factory_default
         description: Restore factory defaults before running the test
@@ -10,6 +12,7 @@
     description: CDRouter's Top 100 Test Cases for IPv6
     type: 
       - basic
+      - demo
     pre_config:
       - name: restore_factory_default
         description: Restore factory defaults before running the test

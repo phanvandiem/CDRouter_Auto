@@ -6,6 +6,7 @@ from .device_config_utils import *
 from .firmware_utils import *
 from .system_variables import *
 from .utils import *
+from .sending_email import send_email_via_gmail
 
 # import internal libraries
 from lib.cdrtConnector import cdrtConnector
@@ -59,6 +60,7 @@ def extract_run_options(master_run_config):
     run_tags = run_options.get("run_tags", [])
     config_validation = run_options.get("config_validation", False)
     failed_test_analysis_byAI = run_options.get("failed_test_analysis_byAI", False)
+    use_preset_cli = run_options.get("use_preset_cli", False)
 
     if not failed_test_analysis_byAI:
         print_level(
@@ -78,7 +80,7 @@ def extract_run_options(master_run_config):
         run_tags,
         config_validation,
         failed_test_analysis_byAI,
-        ai_platform,
+        ai_platform
     )
 
 
@@ -191,8 +193,9 @@ def handle_pre_configuration(test, master_run_config, cdrtconnector):
     print_level(2, f"Checking pre-configuration for package: {pkgname}")
 
     preconfiglist = test.get("pre_config", [])
-    if not preconfiglist:
-        print_level(2, f"No pre-configuration found for package: {pkgname}")
+    # If no pre-configuration is found, skip the pre-configuration step
+    if not preconfiglist or preconfiglist == []:
+        print_level(2, f"No pre-configuration found for package: {pkgname}. Skipping pre-configuration.")
         return
 
     print_level(2, f"Running pre-configuration for the test package {pkgname}")
@@ -280,7 +283,7 @@ def analyze_failed_tests(cdrtconnector, job, pkgname, dev_report_path, ai_platfo
             3,
             "Wait for a while to avoid rate limit of using Google Gemini API free tier",
         )
-        time.sleep(10)
+        time.sleep(15)  # Sleep for 15 seconds to avoid rate limit
 
 
 def run_test_package(
@@ -345,6 +348,33 @@ def generate_final_report(dev_report_path, dev_relative_path):
     make_report_statistics(os.path.join(dev_report_path, report_filename))
 
 
+def send_email_notification(run_config, dev_report_path):
+    """Send email notification with the final report."""
+    
+    run_options = run_config.get("run_options", {})
+    if not run_options.get("email_notification", False):
+        print_level(2, "Email notification is disabled in the configuration. Skipping email notification.")
+        return
+    print_level(1, "Sending email notification with the final report...")
+
+    subject = f"CDRouter Test Automation Report - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+    body = (
+        "The CDRouter test automation run has completed successfully.\n\n"
+        "Please find the attached report for details."
+    )
+    # Attach all files in the dev_report_path that end with .xlsx and .docx
+    attachments = [
+        os.path.join(dev_report_path, f)
+        for f in os.listdir(dev_report_path)
+        if f.endswith(".xlsx") or f.endswith(".docx")
+    ]
+
+    send_email_via_gmail(
+        subject=subject,
+        body=body,
+        attachments=attachments
+    )
+
 def main():
     """Main function to execute the script."""
     # Check if arguments are provided
@@ -397,6 +427,8 @@ def main():
 
             # Handle pre-configuration
             handle_pre_configuration(test, master_run_config, cdrtconnector)
+            # Check if preset CLI commands are enabled
+            set_preset_cli_commands(master_run_config)
 
             # Run test package
             success, job, result = run_test_package(
@@ -421,6 +453,8 @@ def main():
     # Generate final report
     generate_final_report(dev_report_path, dev_relative_path)
 
-
+    # Send email notification
+    send_email_notification(master_run_config, dev_report_path)
+    
 if __name__ == "__main__":
     main()

@@ -8,6 +8,7 @@ device:
     credentials:
       username: root
       password: Root@Kvblcpe
+      base64_encoded: true
   capabilities:
     - ethernet
     - wifi

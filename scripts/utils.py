@@ -261,7 +261,7 @@ def append_issue_report_to_word(doc_path, issue_report):
 
     # Save the document
     doc.save(doc_path)
-
+    
 
 # test the function
 # make_report_statistics(os.path.join(ROOT_DIR, "reports", "KeralaVision_H660GM-A","test_results_KeralaVision_H660GM-A_20250712.xlsx"))

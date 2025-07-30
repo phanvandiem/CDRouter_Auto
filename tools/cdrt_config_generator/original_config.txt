@@ -267,7 +267,15 @@ SECTION "Base Configuration" {
                 # testvar dnsHostname2                     test.cdroutertest.com
                 # testvar dnsIp2                           5.5.5.5
                 # testvar dnsHostname3                     test.cdroutertest.com
-                # testvar dnsIp3                           5.5.5.5           
+                # testvar dnsIp3                           5.5.5.5    
+                # testvar dnsHostname4                     test.cdroutertest.com
+                # testvar dnsIp4                           5.5.5.5   
+                # testvar dnsHostname5                     test.cdroutertest.com
+                # testvar dnsIp5                           5.5.5.5   
+                # testvar dnsHostname6                     test.cdroutertest.com
+                # testvar dnsIp6                           5.5.5.5   
+                # testvar dnsHostname7                     test.cdroutertest.com
+                # testvar dnsIp7                           5.5.5.5          
             }
 
         }

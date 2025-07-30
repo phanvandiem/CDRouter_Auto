@@ -133,6 +133,7 @@ def device_upgrade_firmware(
                     user=devlogin.get("username"),
                     passwd=devlogin.get("password"),
                     http_port=devconn.proxy_port,
+                    base64_encoded=devlogin.get("base64_encoded", True)
                 )
 
             # Uncomment the following lines if you want to use CxWeb or ZNIDWeb

@@ -21,7 +21,7 @@ Run the script with the following command:
 python cdrt_config_generator.py --input <input_file> --customize <customize_file> --output <output_file>
 ```
 ### Parameters
-- `--input (-i)`: Path to the input configuration file (YAML format).
+- `--input (-i)`: Path to the input configuration file.
 - `--customize (-c)`: Path to the file with customization variables.
 - `--output (-o)`: Path where the customized config will be saved.
 ### Example
