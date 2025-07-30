@@ -59,6 +59,7 @@ The filename should follow the pattern above where:
 | preset_clis | List | Predefined CLI commands for device operations |
 | preset_cli.name | String | Name of the preset CLI command |
 | preset_cli.command | String | The actual command to execute |
+| email_notification | Boolean |  Whether to send an email with results (excel summary) and issue report (word) |
 
 ### Test Variables
 
@@ -70,15 +71,28 @@ The filename should follow the pattern above where:
 | tr69DeviceSn | String | TR-069 device serial number |
 | tr69DeviceOui | String | TR-069 device OUI (Organizationally Unique Identifier) |
 
-## Alternative Run Types
+## Run Types
 
-As shown in the comments below, there are different ways to configure test runs:
+By default, the full test list is used. If you want to run a specific set of tests, you can specify the run_type.
+The run_type can be basic, full, or custom (by functionalities: pppoe, dhcp, firewall, etc. or a combination of them).
+If you want to run a custom set of tests, you can specify the test_list in custom.yaml and run_type as full.
+```bash
+test_list: !include ../test_data/KeralaVision_H660GM-A/test_list_custom_tqa_1.yaml
+run_type:
+   - full
+```
+Or you can add your own custom run_type and put it under the package that you want to run.
+```bash
+test_list: !include ../test_data/KeralaVision_H660GM-A/test_list_full.yaml
+run_type:
+   - custom
+```
 
 | Run Type | Description |
 |----------|-------------|
-| basic | Runs a predefined minimal set of tests |
-| full | Runs the complete test suite |
-| custom | Runs a custom set of tests defined in the specified test list file |
+| basic | Runs a predefined minimal set of tests with type named basic|
+| full | Runs the complete test suite in test list |
+| custom | Runs a custom set of tests defined in the specified test list file or full test list with type named custom|
 
 ## Best Practices
 
