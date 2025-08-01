@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     options {
-        timeout(time: 1, unit: 'HOURS')
+        timeout(time: 100, unit: 'HOURS')
         disableConcurrentBuilds()
         timestamps()
     }
